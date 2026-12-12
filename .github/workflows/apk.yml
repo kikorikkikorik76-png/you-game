@@ -22,4 +22,5 @@ jobs:
         with: { name: apk, path: '*.apk' }
       - name: Release
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh release create "v1.0.${{ github.run_number }}" Tosha.apk Vypiska.apk --target "$GITHUB_SHA" --title "Игры 1.0.${{ github.run_number }}" --notes "Vypiska.apk — «Выписка: пациент №13». Tosha.apk — «Тоша и украденное солнце»."
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" Tosha.apk Vypiska.apk --target "$GITHUB_SHA" --title "Игры 1.0.${{ github.run_number }}" --notes "Vypiska.apk — «Выписка: пациент №13». Tosha.apk — «Тоша и украденное солнце»."
