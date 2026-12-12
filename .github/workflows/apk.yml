@@ -15,9 +15,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
       - run: gradle assembleRelease --no-daemon
-      - run: cp app/build/outputs/apk/release/app-release.apk Tosha.apk
+      - run: |
+          cp app/build/outputs/apk/release/app-release.apk Tosha.apk
+          cp vypiska/build/outputs/apk/release/vypiska-release.apk Vypiska.apk
       - uses: actions/upload-artifact@v4
-        with: { name: Tosha-apk, path: Tosha.apk }
+        with: { name: apk, path: '*.apk' }
       - name: Release
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh release create "v1.0.${{ github.run_number }}" Tosha.apk --target "$GITHUB_SHA" --title "Тоша и украденное солнце 1.0.${{ github.run_number }}" --notes "Скачай Tosha.apk на телефон и установи."
+        run: gh release create "v1.0.${{ github.run_number }}" Tosha.apk Vypiska.apk --target "$GITHUB_SHA" --title "Игры 1.0.${{ github.run_number }}" --notes "Vypiska.apk — «Выписка: пациент №13». Tosha.apk — «Тоша и украденное солнце»."

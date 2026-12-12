@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.yougame.vypiska'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.yougame.vypiska'
+        minSdk 24
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName "1.0.${System.getenv('GITHUB_RUN_NUMBER') ?: '1'}"
+    }
+    // Публичный тестовый ключ: нужен, чтобы новые версии ставились поверх старых.
+    // Для магазина приложений сделай свой ключ и не клади его в репозиторий.
+    signingConfigs {
+        shared {
+            storeFile rootProject.file('signing/debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.shared; minifyEnabled false } }
+}
